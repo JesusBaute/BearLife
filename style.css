@@ -1,65 +1,118 @@
-body{
-    margin: 0;
-    background-color: #000000;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-main{
-    font-family: "Pixelify Sans", sans-serif;
-    font-optical-sizing: auto;
-    font-style: normal;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    height: 100vh;
-    overflow: hidden;
+body {
+  background-color: #000000;
 }
 
-main div{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+main {
+  font-family: "Pixelify Sans", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100vh;
+  overflow: hidden;
 }
 
-#fondo{
-    height: 100vh;
-    width: 100vw;
-    filter: blur(15px);
-    z-index: -1;
-    position: absolute;
+main div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
-#a{
-    z-index: 1;
-    position: absolute;
+#fondo {
+  height: 100vh;
+  width: 100vw;
+  filter: blur(15px);
+  z-index: -1;
+  position: absolute;
 }
 
-p{
-    margin-bottom: 2.5%;
+#a {
+  z-index: 1;
+  position: absolute;
+}
+
+p {
+  margin-bottom: 2.5%;
 }
 
 #logo-img {
-    transition: opacity 1s ease-in-out;
-    opacity: 0;
+  transition: opacity 1s ease-in-out;
+  opacity: 0;
 }
 
 #logo-img.show {
-    opacity: 1;
+  opacity: 1;
 }
 
-#jugar{
-    color: white;
-    text-decoration: none;
-    background-color: black;
-    border-radius: 30px 30px 30px 30px;
-    -moz-border-radius: 30px 30px 30px 30px;
-    -webkit-border-radius: 30px 30px 30px 30px;
-    border: 0px solid #000000;
-    scale: 0.75;
-    font-size: 1.8em;
-    padding: 1.5%;
-    padding-right: 4%;
-    padding-left: 4%;
+#comoJugar {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1;
+}
+
+#comoJugar a {
+  color: white;
+  text-decoration: underline;
+  font-size: 1.5rem;
+}
+
+main {
+  position: relative;
+  min-height: 100vh;
+}
+
+#logo-img {
+  width: min(60vw, 360px);
+}
+
+.button-54 {
+  min-width: 220px;
+  width: min(60vw, 320px);
+}
+
+@media (max-width: 768px) {
+  #fondo {
+    filter: blur(12px);
+  }
+
+  #a {
+    padding: 0 16px;
+  }
+
+  #comoJugar a {
+    font-size: 1.2rem;
+  }
+
+  .button-54 {
+    font-size: 1.1rem;
+    height: auto;
+    padding: 0.9rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #fondo {
+    filter: blur(10px);
+  }
+
+  #logo-img {
+    width: 80vw;
+  }
+
+  .button-54 {
+    width: 80vw;
+    min-width: unset;
+  }
+
+  #comoJugar a {
+    font-size: 1rem;
+  }
 }

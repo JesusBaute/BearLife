@@ -1,0 +1,39 @@
+#parentCont {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#menuMusic {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 10px 14px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+#musicControl {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+#soundIcon {
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  margin: 0;
+}
+
+#volumeControl {
+  width: 140px;
+}

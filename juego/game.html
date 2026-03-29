@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
@@ -10,71 +10,82 @@
       href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="juego.css" />
+    <link rel="stylesheet" href="musica.css" />
     <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
-    <link rel="stylesheet" href="style.css" />
+    <script src="musica.js" defer></script>
   </head>
   <body>
-    <div>
-      <header>
-        <div class="logo">
-          <a href="../index.html"
-            ><img src="../imagenes/bearlife.png" alt=""
-          /></a>
-        </div>
-        <div
-          class="botones"
-          style="
-            width: 100%;
-            height: 8vh;
-            align-content: center;
-            justify-content: center;
-          "
-        >
-          <div id="user-info" style="display: none">
-            <a
-              href="../login/login.html"
-              style="text-decoration: none; color: white"
-              ><span
-                id="display-username"
-                style="
-                  font-family: 'Pixelify Sans', sans-serif;
-                  font-optical-sizing: auto;
-                  font-style: normal;
-                "
-              ></span
-            ></a>
+    <div id="parentCont">
+      <div>
+        <header>
+          <div class="logo">
+            <a href="../index.html"
+              ><img src="../imagenes/bearlife.png" alt="Bearlife"
+            /></a>
           </div>
-
-          <script>
-            document.addEventListener("DOMContentLoaded", () => {
-              const username = localStorage.getItem("username");
-              if (username) {
-                document.getElementById("user-info").style.display = "block";
-                document.getElementById("display-username").textContent =
-                  username;
-
-                // Ocultar los botones de Login y Sign Up
-                document.querySelector('a[name="logIn"]').style.display =
-                  "none";
-                document.querySelector('a[name="singUp"]').style.display =
-                  "none";
-              }
-            });
-          </script>
-          <a name="logIn" href="/login/login.html" onclick="savePage()"
-            ><button class="button-54" role="button">Login</button></a
-          >
-          <a name="singUp" href="/sign Up/singUp.html" onclick="savePage()"
-            ><button class="button-54" role="button">Sign Up</button></a
-          >
+          <div class="botones"></div>
+        </header>
+        <main>
+          <div id="gameMenu" class="game-menu">
+            <div class="menu-panel">
+              <h1>Bearlife</h1>
+              <p>
+                Explora el bosque, reúne recursos y sobrevive. Usa los botones
+                para ver los controles o comenzar a jugar.
+              </p>
+              <div class="menu-buttons">
+                <button id="showControlsBtn">Cómo jugar</button>
+                <button id="startGameBtn">Empezar a jugar</button>
+              </div>
+              <div id="controlsPanel" class="controls-panel" aria-hidden="true">
+                <h2>Controles</h2>
+                <ul>
+                  <li><strong>WASD / Flechas</strong> para moverte.</li>
+                  <li>
+                    <strong>Click izquierdo</strong> en árboles, rocas y
+                    minerales para recolectar.
+                  </li>
+                  <li>
+                    <strong>Click izquierdo</strong> en animales para cazarlos y
+                    obtener carne.
+                  </li>
+                  <li><strong>E</strong> para abrir o cerrar el inventario.</li>
+                  <li>
+                    <strong>Click derecho</strong> en carne dentro del
+                    inventario para consumirla y recuperar vida.
+                  </li>
+                </ul>
+                <button id="closeControlsBtn">Cerrar instrucciones</button>
+              </div>
+            </div>
+          </div>
+          <div id="juego">
+            <script src="game.js" defer></script>
+          </div>
+        </main>
+      </div>
+      <div id="menuMusic">
+        <div id="musicControl">
+          <img
+            id="soundIcon"
+            src="/juego/img/sonido no.png"
+            alt="Sin sonido"
+            style="cursor: pointer"
+          />
+          <input
+            type="range"
+            id="volumeControl"
+            min="0"
+            max="100"
+            step="1"
+            value="100"
+          />
         </div>
-      </header>
-      <main>
-        <div id="juego">
-          <script type="module" src="game (combinado).js"></script>
-        </div>
-      </main>
+        <audio id="audio">
+          <source src="" type="audio/mpeg" />
+        </audio>
+      </div>
     </div>
   </body>
 </html>

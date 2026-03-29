@@ -1,0 +1,257 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  min-width: 100%;
+  background-color: rgb(17, 63, 17);
+  font-family: "Pixelify Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+#parentCont {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+#juego {
+  width: 100%;
+  height: calc(100vh - 13vh);
+  max-height: calc(100vh - 13vh);
+  min-height: 420px;
+  overflow: hidden;
+}
+
+header {
+  height: 13vh;
+  min-height: 72px;
+  background-color: #252525;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2%;
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo a {
+  width: 45%;
+}
+
+main {
+  margin: 0;
+  min-height: calc(100vh - 13vh);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.button-54 {
+  font-family: "Pixelify Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-size: 1.45em;
+  text-transform: uppercase;
+  color: #000;
+  cursor: pointer;
+  border: 3px solid;
+  box-shadow:
+    1px 1px 0px 0px,
+    2px 2px 0px 0px,
+    3px 3px 0px 0px,
+    4px 4px 0px 0px,
+    5px 5px 0px 0px;
+  position: relative;
+  height: 7vh;
+  width: 8vw;
+}
+
+.button-54:active {
+  box-shadow: 0px 0px 0px 0px;
+  top: 5px;
+  left: 5px;
+}
+
+.botones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#gameMenu {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.78);
+  z-index: 9999;
+  padding: 1rem;
+}
+
+#gameMenu.hidden {
+  display: none;
+}
+
+.menu-panel {
+  width: min(520px, 95%);
+  background: rgba(5, 36, 12, 0.98);
+  border: 3px solid #f5c542;
+  border-radius: 18px;
+  padding: 24px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.menu-panel h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.menu-panel p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.menu-buttons button,
+#controlsPanel button {
+  border: 2px solid #f5c542;
+  background: #f5c542;
+  color: #111;
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 1rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.menu-buttons button:hover,
+#controlsPanel button:hover {
+  background: #fff176;
+  transform: translateY(-1px);
+}
+
+.controls-panel {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: left;
+  display: none;
+}
+
+.controls-panel.visible {
+  display: block;
+}
+
+.controls-panel h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.controls-panel ul {
+  margin: 0 0 1rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.controls-panel li {
+  margin-bottom: 0.45rem;
+}
+
+@media (max-width: 900px) {
+  .menu-panel {
+    width: 90%;
+    padding: 18px;
+  }
+
+  .menu-panel h1 {
+    font-size: 1.9rem;
+  }
+
+  .menu-panel p {
+    font-size: 0.95rem;
+  }
+
+  .menu-buttons button,
+  #controlsPanel button {
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    height: auto;
+    padding: 1rem;
+  }
+
+  #juego {
+    height: calc(100vh - 16vh);
+    min-height: 320px;
+  }
+
+  .menu-panel {
+    width: 100%;
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .menu-panel h1 {
+    font-size: 1.6rem;
+  }
+
+  .menu-panel p {
+    font-size: 0.9rem;
+  }
+
+  .menu-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #menuMusic {
+    right: 8px;
+    left: 8px;
+    top: auto;
+    bottom: 14px;
+    justify-content: space-between;
+  }
+
+  #volumeControl {
+    width: 120px;
+  }
+}
