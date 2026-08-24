@@ -147,4 +147,4 @@ El proyecto fue inicialmente abandonado sin condición de victoria, y posteriorm
 ## 🚀 Ejecutar localmente
 
 ```bash
-git clone https://github.com/tu-usuario/bearlife.git
+git clone https://github.com/JesusBaute/bearlife.git
